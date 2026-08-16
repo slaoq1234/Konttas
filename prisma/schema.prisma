@@ -1,0 +1,88 @@
+// Schema Prisma que reflete as tabelas JA EXISTENTES no PostgreSQL (Supabase).
+// IMPORTANTE: este schema nao deve ser usado com `prisma migrate` — as tabelas
+// ja foram criadas manualmente com o script SQL fornecido pelo desenvolvedor.
+// Use apenas `prisma generate` para gerar o client.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Sala {
+  id        BigInt   @id @default(autoincrement())
+  nome      String   @db.VarChar(100)
+  codigo    String   @unique @db.VarChar(20)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  empresas  Empresa[]
+
+  @@map("salas")
+}
+
+model Empresa {
+  id        BigInt   @id @default(autoincrement())
+  nome      String   @db.VarChar(150)
+  salaId    BigInt   @map("sala_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  sala      Sala      @relation(fields: [salaId], references: [id], onDelete: Cascade)
+  usuarios  Usuario[]
+  produtos  Produto[]
+  vendas    Venda[]
+
+  @@map("empresas")
+  @@index([salaId], map: "idx_empresas_sala")
+}
+
+model Usuario {
+  id        BigInt   @id @default(autoincrement())
+  nome      String   @db.VarChar(100)
+  email     String?  @unique @db.VarChar(150)
+  senha     String   @db.VarChar(255)
+  tipo      String   @db.VarChar(20) // 'TEACHER' | 'STUDENT'
+  empresaId BigInt?  @map("empresa_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  empresa   Empresa? @relation(fields: [empresaId], references: [id], onDelete: Cascade)
+
+  @@map("usuarios")
+  @@index([empresaId], map: "idx_usuarios_empresa")
+}
+
+model Produto {
+  id        BigInt   @id @default(autoincrement())
+  empresaId BigInt   @map("empresa_id")
+  nome      String   @db.VarChar(150)
+  preco     Decimal  @db.Decimal(10, 2)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  empresa   Empresa  @relation(fields: [empresaId], references: [id], onDelete: Cascade)
+  vendas    Venda[]
+
+  @@map("produtos")
+  @@index([empresaId], map: "idx_produtos_empresa")
+}
+
+model Venda {
+  id             BigInt   @id @default(autoincrement())
+  empresaId      BigInt   @map("empresa_id")
+  produtoId      BigInt?  @map("produto_id")
+  produtoNome    String?  @map("produto_nome") @db.VarChar(150)
+  quantidade     Int      @default(1)
+  valor          Decimal  @db.Decimal(10, 2)
+  formaPagamento String   @map("forma_pagamento") @db.VarChar(20) // Pix | Dinheiro | Crédito | Débito
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  empresa        Empresa  @relation(fields: [empresaId], references: [id], onDelete: Cascade)
+  produto        Produto? @relation(fields: [produtoId], references: [id], onDelete: SetNull)
+
+  @@map("vendas")
+  @@index([empresaId], map: "idx_vendas_empresa")
+  @@index([produtoId], map: "idx_vendas_produto")
+  @@index([createdAt], map: "idx_vendas_created_at")
+  @@index([empresaId, createdAt], map: "idx_vendas_empresa_created_at")
+}
