@@ -1,5 +1,4 @@
-// Monta a clausula de filtro por periodo (created_at) usada nos
-// endpoints de vendas que aceitam dataInicio/dataFim (YYYY-MM-DD).
+
 function periodoWhere(dataInicio, dataFim) {
   if (!dataInicio && !dataFim) return {}
 

@@ -1,7 +1,6 @@
 const AppError = require("../utils/AppError")
 
-// Middleware global de tratamento de erros. Deve ser o ULTIMO
-// app.use() registrado em app.js.
+
 function errorMiddleware(err, req, res, next) {
   console.error(err)
 

@@ -1,9 +1,5 @@
 require("dotenv").config()
 
-// BigInt (usado nos IDs BIGSERIAL do Postgres) nao tem serializacao JSON
-// nativa. Como os IDs desta aplicacao nao ultrapassam Number.MAX_SAFE_INTEGER,
-// convertemos para number automaticamente em qualquer res.json(...).
-// eslint-disable-next-line no-extend-native
 BigInt.prototype.toJSON = function () {
   return Number(this)
 }
@@ -32,8 +28,7 @@ app.use("/api/auth", authRoutes)
 app.use("/api/usuarios", usuarioRoutes)
 app.use("/api/salas", salaRoutes)
 app.use("/api/empresas", empresaRoutes)
-// produtoRoutes e vendaRoutes definem seus proprios caminhos completos
-// (ex: /empresas/:empresaId/produtos), por isso sao montados na raiz /api.
+
 app.use("/api", produtoRoutes)
 app.use("/api", vendaRoutes)
 

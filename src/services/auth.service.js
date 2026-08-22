@@ -3,9 +3,8 @@ const { comparePassword } = require("../utils/password")
 const { signToken } = require("../utils/jwt")
 const AppError = require("../utils/AppError")
 
-// ======================================================
-// LOGIN DO ALUNO / LÍDER
-// ======================================================
+// LOGIN DO ALUNO
+
 
 async function loginAluno({ nome, senha, codigoSala }) {
   if (!nome?.trim() || !senha || !codigoSala?.trim()) {
@@ -15,7 +14,6 @@ async function loginAluno({ nome, senha, codigoSala }) {
     )
   }
 
-  // Procura a sala pelo código
   const sala = await prisma.sala.findUnique({
     where: {
       codigo: codigoSala.trim().toUpperCase(),
@@ -29,7 +27,6 @@ async function loginAluno({ nome, senha, codigoSala }) {
     )
   }
 
-  // Procura o aluno/líder dentro da sala
   const usuario = await prisma.usuario.findFirst({
     where: {
       tipo: "STUDENT",
@@ -52,7 +49,6 @@ async function loginAluno({ nome, senha, codigoSala }) {
     )
   }
 
-  // Compara senha normal
   const senhaOk = await comparePassword(
     senha,
     usuario.senha
@@ -69,7 +65,6 @@ async function loginAluno({ nome, senha, codigoSala }) {
     ? Number(usuario.empresaId)
     : null
 
-  // Cria token
   const token = signToken({
     id: Number(usuario.id),
     tipo: usuario.tipo,
@@ -85,9 +80,9 @@ async function loginAluno({ nome, senha, codigoSala }) {
   }
 }
 
-// ======================================================
+
 // LOGIN DA PROFESSORA
-// ======================================================
+
 
 async function loginProfessora({ email, senha }) {
   if (!email?.trim() || !senha) {
@@ -97,7 +92,6 @@ async function loginProfessora({ email, senha }) {
     )
   }
 
-  // Procura a professora pelo email
   const usuario = await prisma.usuario.findFirst({
     where: {
       tipo: "TEACHER",
@@ -116,7 +110,6 @@ async function loginProfessora({ email, senha }) {
     )
   }
 
-  // Compara senha normal
   const senhaOk = await comparePassword(
     senha,
     usuario.senha
@@ -129,7 +122,7 @@ async function loginProfessora({ email, senha }) {
     )
   }
 
-  // Cria token da professora
+ 
   const token = signToken({
     id: Number(usuario.id),
     tipo: usuario.tipo,

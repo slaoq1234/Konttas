@@ -1,6 +1,4 @@
-// Calculos de dashboard a partir de uma lista de vendas ja carregada do banco.
-// Usado tanto pelo dashboard da sala (agregando varias empresas) quanto pelo
-// dashboard de uma empresa especifica.
+
 
 const MAPA_PAGAMENTO = {
   Pix: "pix",

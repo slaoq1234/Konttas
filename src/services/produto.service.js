@@ -2,8 +2,6 @@ const { prisma } = require("../config/database")
 const AppError = require("../utils/AppError")
 const { serializeProduto } = require("../utils/serializers")
 
-// STUDENT so pode mexer na propria empresa. TEACHER pode apenas visualizar
-// (nao pode criar/excluir produtos — isso e responsabilidade do lider).
 function verificarAcessoEmpresa(requester, empresaId, { somenteStudent = false } = {}) {
   const empresaIdNum = Number(empresaId)
 

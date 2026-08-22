@@ -1,8 +1,7 @@
 const { verifyToken } = require("../utils/jwt")
 const AppError = require("../utils/AppError")
 
-// Verifica o header "Authorization: Bearer TOKEN", decodifica o JWT
-// e disponibiliza os dados do usuario autenticado em req.user.
+
 function authMiddleware(req, res, next) {
   const header = req.headers.authorization
 
@@ -14,7 +13,7 @@ function authMiddleware(req, res, next) {
 
   try {
     const payload = verifyToken(token)
-    req.user = payload // { id, tipo, empresaId }
+    req.user = payload 
     next()
   } catch (err) {
     return next(new AppError("Token invalido ou expirado.", 401))

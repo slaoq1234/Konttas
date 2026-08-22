@@ -1,7 +1,6 @@
 const AppError = require("../utils/AppError")
 
-// Uso: roleMiddleware('TEACHER') ou roleMiddleware('TEACHER', 'STUDENT')
-// Deve ser usado sempre depois do authMiddleware (precisa de req.user).
+
 function roleMiddleware(...tiposPermitidos) {
   return (req, res, next) => {
     if (!req.user || !tiposPermitidos.includes(req.user.tipo)) {

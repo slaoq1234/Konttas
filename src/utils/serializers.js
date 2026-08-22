@@ -1,5 +1,4 @@
-// Converte os registros vindos do Prisma (BigInt/Decimal) para tipos
-// JSON-friendly (number) e remove campos sensiveis como senha.
+
 
 function serializeSala(sala, companyCount) {
   return {
@@ -16,6 +15,9 @@ function serializeEmpresa(empresa) {
     id: Number(empresa.id),
     nome: empresa.nome,
     salaId: Number(empresa.salaId),
+    investimentoInicial: Number(
+      empresa.investimentoInicial ?? 0
+    ),
     createdAt: empresa.createdAt,
   }
 }

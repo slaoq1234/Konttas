@@ -81,7 +81,6 @@ async function dashboardDaSala(id) {
 
 async function excluirSala(id) {
   await garantirSalaExiste(id)
-  // ON DELETE CASCADE no banco cuida de empresas/usuarios/produtos/vendas dependentes.
   await prisma.sala.delete({ where: { id: BigInt(id) } })
   return true
 }

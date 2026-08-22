@@ -3,7 +3,6 @@ const { hashPassword } = require("../utils/password")
 const AppError = require("../utils/AppError")
 const { serializeUsuario } = require("../utils/serializers")
 
-// Cadastra um aluno/lider junto com a empresa dele
 async function cadastrarAluno({
   nome,
   senha,
@@ -55,7 +54,6 @@ async function cadastrarAluno({
     )
   }
 
-  // Agora retorna a senha normal
   const senhaNormal = await hashPassword(senha)
 
   const usuario = await prisma.$transaction(async (tx) => {
